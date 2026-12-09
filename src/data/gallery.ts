@@ -1,6 +1,26 @@
 export const gallery = [
-  { file: '/images/pando-hold.png', title: 'A little character, a lot of personality.', shortTitle: 'Weapon-holding study', version: 'v008', label: 'POSE STUDY', description: 'Two-handed holding pose with revised vest weights. A Blender motion study, before game integration.', alt: 'Pando in a green vest holding a bamboo-inspired gun' },
-  { file: '/images/pando-standing.png', title: 'Finding the right proportions.', shortTitle: 'Standing character', version: 'v007', label: 'ACCEPTED APPEARANCE', description: 'The connected character mesh and accepted standing appearance, at approximately 1.5 metres tall.', alt: 'Front view of the standing panda model with connected hands and body' },
-  { file: '/images/pando-rig-study.png', title: 'Built to bend.', shortTitle: 'Rig and elbow study', version: 'v007', label: 'DEFORMATION STUDY', description: 'A 37-bone test rig and bent-elbow pose. Joint and clothing deformation still need further refinement.', alt: 'Panda model with elbows bent during a skeleton deformation test' },
-  { file: '/images/pando-curl-study.png', title: 'The shape of a challenge.', shortTitle: 'Curling experiment', version: 'v008', label: 'IN PROGRESS', description: 'The current curl measures about 1.188 metres in bounding diameter. The 1-metre target and intersections remain unresolved.', alt: 'Side view of the panda curling experiment, which is not yet accepted' },
+  {
+    file: '/images/november-art-pando-turnaround.png',
+    title: 'Pando from three angles',
+    version: 'C VERSION',
+    label: 'TEXTURED MODEL',
+    description: 'Front, side and back views show the fur markings, bamboo-green vest and belt at the same scale.',
+    alt: 'Front, side and back views of textured Pando wearing a green vest',
+  },
+  {
+    file: '/images/november-art-pando-wireframe.png',
+    title: 'Quad topology',
+    version: 'C VERSION',
+    label: 'MODEL PRODUCTION',
+    description: 'The rebuilt mesh uses quad loops around the shoulders, elbows, hips and knees to support deformation.',
+    alt: 'Pando quad wireframe with highlighted loops around the major joints',
+  },
+  {
+    file: '/images/november-art-pando-curl.gif',
+    title: 'Curl and unfold',
+    version: 'C VERSION',
+    label: 'BLENDER ANIMATION',
+    description: 'Three synchronised views show Pando drawing the bamboo gun in, curling into ball form and unfolding back into the holding pose.',
+    alt: 'Animated front-oblique, side and rear views of Pando curling and unfolding',
+  },
 ] as const;

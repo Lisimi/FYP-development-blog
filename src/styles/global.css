@@ -54,9 +54,11 @@
   .hero-description { color: var(--body); font-size: .92rem; max-width: 430px; line-height: 1.9; }
   .hero-actions { display: flex; align-items: center; gap: 26px; margin-top: 31px; }
   .hero-footnote { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; font-size: .65rem; margin-top: 42px; color: var(--muted); }
-  .hero-visual { position: relative; background: #ddd9cf; border-radius: 140px 5px 5px 5px; overflow: hidden; }
-  .hero-visual > img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-  .hero-visual-top { position: absolute; top: 28px; left: 38px; right: 24px; display: flex; justify-content: flex-end; gap: 24px; color: #fff; font-size: .55rem; letter-spacing: .15em; }
+  .hero-visual { position: relative; aspect-ratio: 1; background: #f3f0e7; border-radius: 140px 5px 5px 5px; overflow: hidden; }
+  /* Frame the standing pose from the second panel of the original render. */
+  .hero-portrait { position: absolute; top: 3%; left: 13.5%; width: 73%; aspect-ratio: 600 / 680; overflow: hidden; }
+  .hero-portrait img { position: absolute; top: -24%; left: -110.5%; width: 395%; height: auto; max-width: none; }
+  .hero-visual-top { position: absolute; top: 28px; right: 24px; color: var(--body); font-size: .55rem; letter-spacing: .15em; }
   .hero-visual figcaption { position: absolute; bottom: 16px; left: 16px; right: 16px; padding: 14px 19px; display: flex; align-items: center; justify-content: space-between; background: rgb(248 247 242 / 94%); border-radius: 3px; }
   .hero-visual figcaption strong { font-family: Georgia, serif; font-size: 1.3rem; font-weight: 400; }
   .hero-visual figcaption small { display: block; font-size: .6rem; color: var(--body); margin-top: 3px; }
@@ -95,9 +97,8 @@
   .process-grid .text-link { margin-top: 24px; font-size: .72rem; }
   .art-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
   .art-image { position: relative; overflow: hidden; border-radius: 3px; background: #e4e2d8; }
-  .art-image img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .4s; }
+  .art-image img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; transition: transform .4s; }
   .art-card:hover img { transform: scale(1.03); }
-  .art-image > span { position: absolute; left: 13px; bottom: 13px; padding: 3px 9px; font-size: .6rem; background: var(--paper); }
   .art-caption { display: flex; align-items: center; justify-content: space-between; padding-top: 18px; }
   .art-caption small { font-size: .55rem; letter-spacing: .1em; color: var(--muted); }
   .art-caption h3 { font-family: Georgia, serif; font-size: 1.35rem; margin-top: 5px; }
@@ -166,7 +167,7 @@
   .article-end { display: flex; justify-content: space-between; align-items: center; gap: 25px; margin-top: 50px; border-top: 1px solid var(--line); padding-top: 26px; }
   .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 55px 36px; padding-bottom: 70px; }
   .gallery-open { display: block; position: relative; overflow: hidden; border-radius: 3px; }
-  .gallery-open > img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .4s; }
+  .gallery-open > img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: #e4e2d8; transition: transform .4s; }
   .gallery-open:hover > img { transform: scale(1.025); }
   .gallery-enlarge { position: absolute; right: 16px; bottom: 16px; padding: 4px 12px; background: var(--paper); font-size: 1.4rem; border-radius: 2px; }
   .gallery-meta { display: flex; justify-content: space-between; color: var(--muted); margin-top: 20px; font-size: .6rem; letter-spacing: .08em; }
@@ -242,7 +243,6 @@
     .art-card { display: grid; grid-template-columns: 130px 1fr; gap: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
     .art-caption { padding-top: 0; }
     .art-caption h3 { font-size: 1.4rem; }
-    .art-image > span { left: 7px; bottom: 7px; }
     .closing-note { padding: 34px 26px; margin-bottom: 48px; }
     .closing-symbol { right: -35px; top: -20px; font-size: 230px; }
     .footer-main { flex-wrap: wrap; gap: 28px; }

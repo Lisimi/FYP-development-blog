@@ -117,6 +117,12 @@
 - `npm run check` 零錯誤、警告及提示。以 `/FYP-development-blog` 子路徑建置成功，共輸出八頁。瀏覽器已檢查首頁裁切、GIF 放大及十一月美術章節連結。
 - 本階段提交本地 Git，遠端推送由使用者執行。
 
+### 十一月月報補充玩法錄影
+
+- 按中文審閱稿同步英文月報，補上形態切換、球形移動、資源點範圍、營地交戰及移動瞄準五段錄影。更新圖說與圖號，將具體測試日期改用階段描述。
+- 五段 GIF 使用英文檔名，保留原始畫質和長度。獨立上傳包位於 `../reports/2026-11/november-report-cms/gameplay-gifs-to-upload/`，同層英文 Markdown 可用於 Pages CMS 正文。
+- 核對 23 個圖號、素材路徑及 GitHub Pages 子路徑建置。遠端上傳由使用者執行。
+
 ## 來源
 
 - 十月正文：`../reports/2026-10/October_2026_Progress_Report_EN.md`

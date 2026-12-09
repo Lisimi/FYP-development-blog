@@ -16,8 +16,10 @@ content:
       field: create
     view:
       primary: title
-      sort: date
-      order: desc
+      sort: [date]
+      default:
+        sort: date
+        order: desc
     fields:
       - name: title
         label: Title
@@ -46,11 +48,11 @@ content:
           multiple: true
           min: 1
           values:
-            - name: li-shimin
+            - value: li-shimin
               label: LI Shimin
-            - name: chau-chi-chung
+            - value: chau-chi-chung
               label: Chau Chi Chung
-            - name: lam-man-ho
+            - value: lam-man-ho
               label: Lam Man Ho
       - name: category
         label: Category

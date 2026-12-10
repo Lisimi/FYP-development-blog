@@ -174,6 +174,8 @@ This helps the map feel less bloated and improves route clarity.
 - `C`, which previously felt more isolated, is planned to receive a **Z-shaped connection path** so it can interact more naturally with the rest of the battlefield.
 - A **universal route layer** is also part of the design so that not every encounter becomes too predictable.
 
+![image.png](/images/image-21.png)
+
 ![image.png](/images/image-17.png)
 
 ---

@@ -75,6 +75,8 @@ toward:
 
 - **“a combat map with multiple functional fronts and clearer route roles”**
 
+![image.png](/images/image-20.png)
+
 ### Map changes in this phase
 
 - The importance of the original high-ground boss area was reduced.

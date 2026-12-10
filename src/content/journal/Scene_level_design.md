@@ -41,7 +41,7 @@ At the beginning of this period, the map was built around:
 - a **raised boss area / high platform**
 - a more obvious “outer route leading toward a special zone” structure
 
-![image.png](/images/image-15.png)
+![image.png](/images/image-27.png)
 
 ![image.png](/images/image-16.png)
 

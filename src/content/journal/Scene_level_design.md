@@ -29,6 +29,8 @@ The main goal of this iteration was not only to improve the terrain itself, but 
 
 ![image.png](/images/image-14.png)
 
+![image.png](/images/image-22.png)
+
 ---
 
 ## 2. Initial Version (Early November)

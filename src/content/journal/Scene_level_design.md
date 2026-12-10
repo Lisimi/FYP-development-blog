@@ -148,6 +148,10 @@ Instead, it is being redefined as:
 - a **special teleport gate zone**
 - a tactical / event-based area rather than a regular frontline spawn
 
+![image.png](/images/image-28.png)
+
+![image.png](/images/image-29.png)
+
 ---
 
 ## 5.2 Current Map Changes

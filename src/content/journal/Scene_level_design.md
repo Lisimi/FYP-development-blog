@@ -6,7 +6,7 @@ reportingMonth: 2026-12
 authors:
   - lam-man-ho
 category: Monthly report
-cover: /images/a1.png
+cover: /images/a1-1.png
 coverAlt: Map
 draft: false
 ---

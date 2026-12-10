@@ -80,6 +80,11 @@ toward:
 ### Map changes in this phase
 
 - The importance of the original high-ground boss area was reduced.
+
+![image.png](/images/image-24.png)
+
+![image.png](/images/image-25.png)
+
 - Terrain was adjusted to lower certain overly dominant raised sections.
 - More attention was placed on how the existing roads could support actual gameplay instead of just shaping the map visually.
 - The team began reconsidering whether every road really needed to remain active.

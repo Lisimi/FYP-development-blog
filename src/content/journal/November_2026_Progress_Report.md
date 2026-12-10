@@ -182,7 +182,7 @@ The player courtyard reached the concept and layout stage. Its layout identifies
 
 The November UI plan uses woven bamboo, grey roof tiles, white walls and warm painted colours. It covers icons, buttons, health-bar frames and dialog panels. A follow-up Unity prototype included the landscape HUD, sprite assets and interaction scripts. The HUD placed health, a damage reduction shield, resource indicators and pause controls along the top, with the joystick and transformation button near the bottom corners. Connecting it to gameplay values and testing input and layout on physical devices remain open.
 
-![Photograph of the landscape HUD prototype in Unity Device Simulator](/images/UI_Nov_image.jpeg)
+![Photograph of the landscape HUD prototype in Unity Device Simulator](/images/ui-nov-image.jpeg)
 
 *Figure 23. HUD prototype preview using the iPhone 12 Pro Max preset in Unity Device Simulator.*
 

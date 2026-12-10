@@ -21,7 +21,7 @@ November's work turned the dual-form movement prototype into a repeatable combat
 
 Character and environment work progressed alongside the gameplay prototype. Chau Chi Chung completed Pando's C-version retopology, colour and material work, grip revisions and curl animation. The environment assets included a modular garden wall, a moon gate and a bamboo camp with intact and destroyed models. The player courtyard reached the layout design stage, and the mobile HUD gained a visual direction and production plan. Lam Man Ho's separate level-design update documents the central defence area, uphill route and elevated boss area.
 
-This report covers 1–30 November 2026. Early December checks are dated where they appear.
+This report covers 1–30 November 2026. Follow-up checks cover the sandbox, character integration and HUD prototype.
 
 ## 2. Design discussions and decisions
 
@@ -46,9 +46,17 @@ The `Auto Projectile Weapon` component exposes magazine capacity, the interval b
 
 *Figure 1. Automatic weapon settings in the sandbox. The values shown are for testing.*
 
+![Pando switching between standing and rolling in the Unity sandbox](/images/november-gameplay-form-switch.gif)
+
+*Figure 2. Pando curls from the standing gun pose, rolls and unfolds back into normal form.*
+
 ### 3.2 Ball movement and controls
 
 Pushing the joystick farther now raises the target speed as the ball accelerates from rest. After a dash, players can steer while carrying momentum. On release, the ball continues along its current path and gradually comes to a stop. Reversing the stick slows the ball along its original path before it accelerates in the opposite direction. These changes make stopping distance and turns easier to judge. `Ball Acceleration` under `Top Down Player Motor → Ball Roll` controls how quickly speed builds.
+
+![Ball movement test with the virtual joystick visible in the lower-left corner](/images/november-gameplay-ball-movement.gif)
+
+*Figure 3. The virtual joystick shows when input is applied or released, alongside Pando's movement in the sandbox.*
 
 ### 3.3 Enemy behaviour, spawning and routes
 
@@ -58,49 +66,57 @@ Two intermediate points, `LeftGate` and `RightGate`, sit along the branches betw
 
 ![Red fan-shaped melee warning in front of the turtle-shell enemy](/images/gameplay-core-melee-warning.png)
 
-*Figure 2. Attack-area warning before a melee strike.*
+*Figure 4. Attack-area warning before a melee strike.*
 
 ![Inspector showing the separate attacker and thief spawners](/images/gameplay-core-spawners-inspector.png)
 
-*Figure 3. Independent spawn intervals and active enemy limits for attackers and thieves.*
+*Figure 5. Independent spawn intervals and active enemy limits for attackers and thieves.*
 
 ![LeftGate and RightGate listed as candidates for both legs of a thief route](/images/gameplay-core-thief-routes-inspector.png)
 
-*Figure 4. Outbound and return waypoint settings.*
+*Figure 6. Outbound and return waypoint settings.*
 
 ### 3.4 Recovering and returning resources
 
 The resource loop now covers theft, escape, interception and deposit. When a thief takes a resource, the stockpile decreases immediately. Defeating a thief carrying cargo transfers it to the player, and returning to the centre deposits it in either form. At zero stock, camps pause thief reinforcements and empty-handed thieves head back. Attackers continue to follow their usual spawn rules.
 
-In a sandbox run starting with three resources, a thief took one, leaving two at the centre. Defeating it outside the deposit radius moved one resource into the player's inventory. Returning to the centre restored the stockpile to three and reset the player's carried amount to zero. The `Recovered` and `Returned` messages in the Unity Console were used to check both transfers.
+In a sandbox run starting with three resources, a thief took one, leaving two at the centre. Defeating it outside the deposit radius moved one resource into the player's inventory. Returning to the centre restored the stockpile to three and reset the player's carried amount to zero. The `Recovered` and `Returned` messages in the Unity Console were used to verify the stockpile and carried amounts. Figure 8 shows where the thief and Pando move relative to the central resource point's trigger boundary.
 
 ![Central resource point Inspector showing initial stock, the manual test component and deposit radius](/images/gameplay-core-resource-point-inspector.png)
 
-*Figure 5. Central resource point settings, with three resources at the start of the run and a deposit radius of two Unity world units.*
+*Figure 7. Central resource point settings, with three resources at the start of the run and a deposit radius of two Unity world units.*
+
+![Green wireframe in the Unity Scene view marking the central resource point's trigger area](/images/november-gameplay-resource-trigger-range.gif)
+
+*Figure 8. The Unity Scene view shows the trigger area and the positions of the thief and Pando as they move around it.*
 
 ### 3.5 Camp destruction and enemy reactions
 
 Gunfire and sufficiently fast ball impacts can damage a camp. Its health bar appears after the first hit. In the two-camp test, destroying Camp A stopped its reinforcements and left surviving members in a panic state. Attacks that had yet to land were interrupted, and thieves kept their cargo so it could still be recovered. Camp B continued operating.
 
-Proximity-based pursuit passed testing in a separate Unity scene. A **2 December follow-up test** confirmed that a surviving turtle-shell attacker hit from outside the proximity radius began pursuing the player. A thief hit from the same distance lost health but kept its cargo and remained in panic until approached. These reactions still require acceptance in the main sandbox. Opening the second-stage entrance after all three camps are destroyed is the next progression task.
+Proximity-based pursuit passed testing in a separate Unity scene. A follow-up test confirmed that a surviving turtle-shell attacker hit from outside the proximity radius began pursuing the player. A thief hit from the same distance lost health but kept its cargo and remained in panic until approached. These reactions still require acceptance in the main sandbox. Opening the second-stage entrance after all three camps are destroyed is the next progression task.
 
 ![Damaged test camp with a visible health bar in the lower-left corner](/images/gameplay-core-camp-health.png)
 
-*Figure 6. The camp health bar after taking damage.*
+*Figure 9. The camp health bar after taking damage.*
 
 ![Surviving thieves highlighted with red boxes during the panic test](/images/gameplay-core-camp-panic.png)
 
-*Figure 7. Surviving enemies during a camp panic test.*
+*Figure 10. Surviving enemies during a camp panic test.*
+
+![Top-down sandbox footage of Pando moving and firing among turtle-shell enemies](/images/november-gameplay-camp-combat.gif)
+
+*Figure 11. Combat footage from the camp test. Figure 10 highlights the surviving thieves.*
 
 ### 3.6 Pando integration and aiming while moving
 
-November tests with the grey model covered curling, rolling, unfolding, four-direction movement while holding the weapon, and firing while moving. In the **2 December follow-up**, the refined, textured Pando was integrated into `GameplaySandbox_PandoTest` using the existing controls, camera and combat systems.
+November tests with the grey model covered curling, rolling, unfolding, four-direction movement while holding the weapon, and firing while moving. The team then integrated the refined, textured Pando into `GameplaySandbox_PandoTest` using the existing controls, camera and combat systems.
 
 Two Unity Editor test rounds covered transformation, the roll animation stopping during charge, and dashing. They also checked independent movement and aiming. The lower body plays the appropriate steps for the direction of travel, while the upper body keeps the bamboo gun aimed at a visible target. Pando could strafe and back away while firing. Walls interrupted fire, and fire resumed when a target became visible again. Ball form blocked new shots, and Pando aimed again after unfolding.
 
-![Top-down Unity test showing textured Pando aiming at a turtle-shell enemy](/images/gameplay-core-pando-aim.png)
+![Textured Pando moving while aiming the bamboo gun at a turtle-shell enemy in the Unity sandbox](/images/november-gameplay-moving-aim.gif)
 
-*Figure 8. Early December Editor test with textured Pando aiming at a turtle-shell enemy.*
+*Figure 12. Textured Pando keeps the bamboo gun pointed at a visible target while moving.*
 
 ## 4. Art asset development
 
@@ -112,11 +128,11 @@ After selecting the C-version grey model, the character work refined the fingers
 
 ![Pando's retopologised quad mesh with edge loops around the major joints](/images/november-art-pando-wireframe.png)
 
-*Figure 9. Pando's quad wireframe after retopology.*
+*Figure 13. Pando's quad wireframe after retopology.*
 
 ![Front, side and back views of the textured C-version Pando at the same scale](/images/november-art-pando-turnaround.png)
 
-*Figure 10. Textured C-version Pando turnaround.*
+*Figure 14. Textured C-version Pando turnaround.*
 
 ### 4.2 Curl animation and deformation checks
 
@@ -124,11 +140,11 @@ Skinning weights and deformation corrections were transferred to the new mesh. T
 
 ![Three synchronised views of Pando stowing the weapon, curling and unfolding in Blender](/images/november-art-pando-curl.gif)
 
-*Figure 11. Blender curl and unfold preview from front-oblique, side and rear views. The original 56-frame animation runs for about 2.33 seconds.*
+*Figure 15. Blender curl and unfold preview from front-oblique, side and rear views. The original 56-frame animation runs for about 2.33 seconds.*
 
 ![C-version grey model in the Unity Windows player during weapon handling, curling, rolling and unfolding](/images/november-art-pando-unity-greybox.png)
 
-*Figure 12. Unity Windows player test of the grey model on 25 November. The textured asset was exported on 2 December for the Editor checks described in section 3.6.*
+*Figure 16. C-version grey model tested in the Unity Windows player. After export, the textured model was tested in the Unity Editor as described in section 3.6.*
 
 ### 4.3 Garden modules and camps
 
@@ -136,39 +152,39 @@ Front, side and rear designs established the garden wall and moon gate dimension
 
 ![Pre-modelling front, side and rear designs for the modular garden wall](/images/november-art-garden-wall-design.png)
 
-*Figure 13. Garden wall design sheet showing dimensions and how the pieces join.*
+*Figure 17. Garden wall design sheet showing dimensions and how the pieces join.*
 
 ![Pre-modelling moon gate views and a Pando scale reference](/images/november-art-moon-gate-design.png)
 
-*Figure 14. Moon gate design sheet showing the opening and character scale.*
+*Figure 18. Moon gate design sheet showing the opening and character scale.*
 
 ![Blender assembly of two straight garden walls and the moon gate, with Pando for scale](/images/november-art-garden-assembly.png)
 
-*Figure 15. Blender assembly used to check the wall joins and gate proportions.*
+*Figure 19. Blender assembly used to check the wall joins and gate proportions.*
 
 The enemy camp was planned with front, side and rear views before its intact and destroyed versions were modelled. The destroyed model retains the stone footings, fallen flag and scattered bamboo so the site is still recognisable. Collision and switching between the two models will be checked during Unity integration.
 
 ![Pre-modelling enemy camp sheet showing front, side and rear views with dimensions](/images/november-art-enemy-camp-design.png)
 
-*Figure 16. Enemy camp design showing dimensions, character scale and placement.*
+*Figure 20. Enemy camp design showing dimensions, character scale and placement.*
 
 ![Blender comparison of the intact and destroyed bamboo camp at matching scale](/images/november-art-enemy-camp-states.jpg)
 
-*Figure 17. Intact and destroyed enemy camp models rendered in Blender.*
+*Figure 21. Intact and destroyed enemy camp models rendered in Blender.*
 
 The player courtyard reached the concept and layout stage. Its layout identifies the starting point, bamboo deposit basket, exits and space to turn or roll. The house, basket and removable bamboo bundles are planned modelling tasks.
 
 ![Courtyard plan marking the spawn point, deposit basket and entrances](/images/november-art-player-courtyard.png)
 
-*Figure 18. Player courtyard layout proposal.*
+*Figure 22. Player courtyard layout proposal.*
 
 ### 4.4 UI art direction and prototype
 
-The November UI plan uses woven bamboo, grey roof tiles, white walls and warm painted colours. It covers icons, buttons, health-bar frames and dialog panels. In the early December follow-up, a separate Unity prototype contained the landscape HUD, sprite assets and interaction scripts. The HUD placed health, a damage reduction shield, resource indicators and pause controls along the top, with the joystick and transformation button near the bottom corners. Connecting it to gameplay values and testing input and layout on physical devices remain open.
+The November UI plan uses woven bamboo, grey roof tiles, white walls and warm painted colours. It covers icons, buttons, health-bar frames and dialog panels. A follow-up Unity prototype included the landscape HUD, sprite assets and interaction scripts. The HUD placed health, a damage reduction shield, resource indicators and pause controls along the top, with the joystick and transformation button near the bottom corners. Connecting it to gameplay values and testing input and layout on physical devices remain open.
 
 ![Photograph of the landscape HUD prototype in Unity Device Simulator](/images/november-art-hud-simulator.png)
 
-*Figure 19. Early December HUD prototype preview using the iPhone 12 Pro Max preset in Unity Device Simulator.*
+*Figure 23. HUD prototype preview using the iPhone 12 Pro Max preset in Unity Device Simulator.*
 
 ## 5. Problems and responses
 
@@ -194,7 +210,7 @@ The November UI plan uses woven bamboo, grey roof tiles, white walls and warm pa
 | --- | --- |
 | Combat, resource flow and camp destruction | Unity sandbox checks covered firing and reloading, ball impact damage, theft and return, independent camp spawning and panic. |
 | Enemy reactions after panic | Proximity and projectile reactions passed separate scene tests. Main sandbox acceptance is pending. |
-| Pando and environment assets | The grey model was tested in the Unity Windows player in November. Textured Pando passed two Editor test rounds in early December. Garden and camp models were reviewed in Blender. |
+| Pando and environment assets | The grey model was tested in the Unity Windows player. Textured Pando later passed two rounds of testing in the Unity Editor. Garden and camp models were reviewed in Blender. |
 | Production level, HUD and Android | Terrain integration and HUD data binding still require verification. The Android build entry still uses the robot sandbox. The textured character and revised controls require device testing. |
 
 ## 8. Proposed December work plan

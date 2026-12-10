@@ -94,7 +94,7 @@ In a sandbox run starting with three resources, a thief took one, leaving two at
 
 Gunfire and sufficiently fast ball impacts can damage a camp. Its health bar appears after the first hit. In the two-camp test, destroying Camp A stopped its reinforcements and left surviving members in a panic state. Attacks that had yet to land were interrupted, and thieves kept their cargo so it could still be recovered. Camp B continued operating.
 
-Proximity-based pursuit passed testing in a separate Unity scene. A follow-up test confirmed that a surviving turtle-shell attacker hit from outside the proximity radius began pursuing the player. A thief hit from the same distance lost health but kept its cargo and remained in panic until approached. These reactions still require acceptance in the main sandbox. Opening the second-stage entrance after all three camps are destroyed is the next progression task.
+Proximity-based pursuit passed testing in a separate Unity scene. A follow-up test confirmed that a surviving turtle-shell attacker hit from outside the proximity radius began pursuing the player. A thief hit from the same distance lost health but kept its cargo and remained in panic until approached. 
 
 ![Damaged test camp with a visible health bar in the lower-left corner](/images/gameplay-core-camp-health.png)
 
@@ -182,14 +182,14 @@ The player courtyard reached the concept and layout stage. Its layout identifies
 
 The November UI plan uses woven bamboo, grey roof tiles, white walls and warm painted colours. It covers icons, buttons, health-bar frames and dialog panels. A follow-up Unity prototype included the landscape HUD, sprite assets and interaction scripts. The HUD placed health, a damage reduction shield, resource indicators and pause controls along the top, with the joystick and transformation button near the bottom corners. Connecting it to gameplay values and testing input and layout on physical devices remain open.
 
-![Photograph of the landscape HUD prototype in Unity Device Simulator](/images/november-art-hud-simulator.png)
+![Photograph of the landscape HUD prototype in Unity Device Simulator](/images/UI_Nov_image.jpeg)
 
 *Figure 23. HUD prototype preview using the iPhone 12 Pro Max preset in Unity Device Simulator.*
 
 ## 5. Problems and responses
 
 | Problem | Response and result |
-| --- | --- |
+| ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | Ball stopping and reversal were difficult to judge. | Gradual acceleration, deceleration on release and deceleration before reversal made changes in speed easier to anticipate. |
 | Defeating a thief gave little visible evidence of where its cargo went. | Recovery and deposit were logged separately so stockpile and carried amounts could be checked in the Console. |
 | Destroying one camp needed to affect only its own enemies. | Enemy ownership links spawners and enemies to their camp. A two-camp test confirmed that the other camp could continue operating. |
@@ -199,7 +199,7 @@ The November UI plan uses woven bamboo, grey roof tiles, white walls and warm pa
 ## 6. Individual contributions
 
 | Team member | Contribution |
-| --- | --- |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **LI Shimin** | Gameplay programming and sandbox integration, including shooting, reloading, impact damage, enemy navigation and spawning, resource flow and camp reactions. Also handled the later textured character integration and moving aim verification. |
 | **Chau Chi Chung** | Character, environment and UI work. Delivered Pando's retopology, textures and transformation animation, the modular garden wall and moon gate, both enemy camp models and the player courtyard layout. Developed the UI plan and the follow-up HUD prototype. |
 | **Lam Man Ho** | Terrain and level layout. The separate map update records the central defence area, spiral uphill route, elevated boss area and surrounding mountains, together with proposed enemy spawn positions. |
@@ -207,7 +207,7 @@ The November UI plan uses woven bamboo, grey roof tiles, white walls and warm pa
 ## 7. Verification and current boundaries
 
 | Area | Verified progress |
-| --- | --- |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Combat, resource flow and camp destruction | Unity sandbox checks covered firing and reloading, ball impact damage, theft and return, independent camp spawning and panic. |
 | Enemy reactions after panic | Proximity and projectile reactions passed separate scene tests. Main sandbox acceptance is pending. |
 | Pando and environment assets | The grey model was tested in the Unity Windows player. Textured Pando later passed two rounds of testing in the Unity Editor. Garden and camp models were reviewed in Blender. |
@@ -216,7 +216,7 @@ The November UI plan uses woven bamboo, grey roof tiles, white walls and warm pa
 ## 8. Proposed December work plan
 
 | Priority | Owners | Planned work | Completion evidence |
-| --- | --- | --- | --- |
+| ----------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | Finish sandbox acceptance | LI Shimin | Verify proximity and ranged-hit reactions in the main sandbox and open the second-stage entrance after all three camps are destroyed. | A recording showing the different enemy reactions and the entrance opening after the third camp falls. |
 | Integrate the production terrain | LI Shimin and Lam Man Ho | Start with one camp and two routes. Check slopes, collision, navigation and resource transfers before expanding to three camps. | One complete theft, interception and return cycle on the production terrain. |
 | Integrate the art assets | Chau Chi Chung and LI Shimin | Align scale and collision for the garden modules and camp models, and check Pando's clearance. | Pando passes through the gate and the camp correctly switches between intact and destroyed models. |

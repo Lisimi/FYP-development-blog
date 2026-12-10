@@ -123,6 +123,10 @@
 - 五段 GIF 使用英文檔名，保留原始畫質和長度。獨立上傳包位於 `../reports/2026-11/november-report-cms/gameplay-gifs-to-upload/`，同層英文 Markdown 可用於 Pages CMS 正文。
 - 核對 23 個圖號、素材路徑及 GitHub Pages 子路徑建置。遠端上傳由使用者執行。
 
+### 整理 GitHub 上傳的玩法 GIF
+
+- 同步 Pages CMS 發布版本。比對 Git 物件後，保留 `public/images/` 中三個內容相同的副本，並補齊只有根目錄版本的球形移動 GIF。移除根目錄的四個 GIF，保留 CMS 正文。
+
 ## 來源
 
 - 十月正文：`../reports/2026-10/October_2026_Progress_Report_EN.md`
